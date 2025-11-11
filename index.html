@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Agentic GIS — The Reasoning & Execution Layer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#f7f9fc;           /* page background */
+      --card:#ffffff;         /* card background */
+      --ink:#0f172a;          /* primary text */
+      --muted:#475569;        /* secondary text */
+      --line:#dbe3f0;         /* soft lines */
+      --brand:#0a5bd8;        /* accent blue */
+      --brand-2:#86b4ff;     /* light accent */
+      --ring:#e9eef8;        /* ring fill */
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+      color:var(--ink); background:var(--bg);
+    }
+    .wrap{max-width:1200px; margin:40px auto 64px; padding:0 20px}
+    header{margin-bottom:18px}
+    h1{font-size:44px; line-height:1.15; margin:0 0 6px}
+    .subtitle{color:var(--muted); font-size:18px}
+
+    /* TOP STRAPLINE */
+    .strap{margin:22px 0 28px; padding:10px 14px; background:#f1f6ff; color:#0b3e91; border:1px solid #e2ecff; border-radius:10px}
+
+    /* LAYOUT */
+    .stage{display:grid; grid-template-columns:360px 1fr; gap:24px}
+    @media (max-width:980px){ .stage{grid-template-columns:1fr} }
+
+    .card{background:var(--card); border:1px solid var(--line); border-radius:18px; box-shadow:0 6px 20px rgba(15,23,42,.06)}
+
+    /* LEFT: ANY GIS SYSTEM */
+    .lhs{padding:22px}
+    .lhs .title{font-weight:700; letter-spacing:.02em; color:#1e293b; text-align:center; margin-bottom:14px}
+    .chip{display:flex; align-items:center; justify-content:center; text-align:center; height:56px; border:1px solid var(--line); border-radius:12px; margin:10px 0; font-weight:500; color:#1f2a44; background:#fbfdff}
+    .chip.primary{height:64px; background:#f6f9ff; border-color:#e4edff}
+    .note{margin-top:8px; color:var(--muted); font-size:12px; text-align:center}
+
+    /* MID ARROWS */
+    .arrow{position:relative; height:26px; margin:8px 0 18px}
+    .arrow:before{content:""; position:absolute; left:8px; right:8px; top:50%; height:2px; background:linear-gradient(90deg,var(--brand-2),var(--brand)); transform:translateY(-50%)}
+    .arrow:after{content:""; position:absolute; right:6px; top:50%; border:8px solid transparent; border-left-color:var(--brand); transform:translateY(-50%)}
+    .arrow.rev:before{background:linear-gradient(90deg,var(--brand),var(--brand-2))}
+    .arrow.rev:after{left:6px; right:auto; border:8px solid transparent; border-right-color:var(--brand)}
+
+    /* RIGHT: REASONING & EXECUTION LAYER */
+    .rhs{padding:22px}
+    .rhs h3{margin:0 0 12px; font-size:16px; font-weight:700; color:#1f2a44; text-align:center}
+
+    .think{position:relative; padding:24px; border:1px dashed #d9e3f5; border-radius:16px}
+
+    .pill{display:inline-flex; align-items:center; justify-content:center; min-width:260px; height:46px; padding:0 14px; border:1px solid var(--line); border-radius:12px; background:#f8fbff; color:#1b2742; font-weight:600}
+    .pill-row{display:flex; gap:16px; justify-content:space-between; align-items:center; margin:8px 0 20px}
+    .pill.center{margin:8px auto 18px; background:#eef4ff; border-color:#dfebff}
+
+    /* SPAR RINGS */
+    .spar{--R:210px; width:var(--R); height:var(--R); border-radius:50%; margin:0 auto; position:relative; background:radial-gradient(circle at center, #fff 63%, transparent 64%), conic-gradient(from 270deg, #e9f1ff, #e9f1ff 100%); border:6px solid #324a6d20}
+    .spar:before{content:""; position:absolute; inset:22px; border-radius:50%; border:2px solid #cfe0ff}
+    .spar:after{content:"SPAR"; position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-weight:800; letter-spacing:.04em}
+
+    /* SPAR labels */
+    .lab{position:absolute; font-size:12px; color:#1b2742; font-weight:600}
+    .lab.sense{top:-8px; left:50%; transform:translate(-50%,-100%)}
+    .lab.plan{right:-6px; top:50%; transform:translate(100%,-50%)}
+    .lab.act{bottom:-8px; left:50%; transform:translate(-50%,100%)}
+    .lab.reflect{left:-6px; top:50%; transform:translate(-100%,-50%)}
+
+    .caption{margin-top:14px; text-align:center; color:var(--muted); font-size:13px}
+
+    footer{max-width:1200px; margin:28px auto 20px; padding:0 20px; color:#64748b; font-size:12px}
+    .brandline{margin-top:24px; padding:12px 14px; border:1px solid #e5ecfb; border-radius:12px; background:#f7faff; color:#0b3e91}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Agentic GIS — The Reasoning & Execution Layer</h1>
+      <div class="subtitle">How GIS agents sense data, plan analysis, run geoprocessing, and learn from outcomes.</div>
+      <div class="strap">Agentic GIS adds an intelligent layer to your GIS that decides what needs to be done, plans the steps, and runs them on your maps and data.</div>
+    </header>
+
+    <section class="stage">
+      <!-- LEFT: Any GIS System -->
+      <div class="card lhs">
+        <div class="title">ANY GIS SYSTEM</div>
+        <div class="chip primary">Maps • Layers • Features</div>
+        <div class="chip">ArcGIS Enterprise • Pro • GP Tools</div>
+        <div class="chip">Dashboards • Field Apps • Notebooks</div>
+
+        <div class="arrow" aria-hidden="true"></div>
+        <div class="chip primary" style="font-weight:700">Operational Actions (Agent Executes)</div>
+        <div class="chip">Run GP • Update Features • Validate Topology</div>
+        <div class="chip">Calc Service Areas • Create Footprints</div>
+        <div class="chip">Generate Reports • Push to Dashboard</div>
+        <div class="arrow rev" aria-hidden="true"></div>
+        <div class="note">Examples: parcel boundary touches road? • is the road within the utility safety buffer? • AOI changed since yesterday?</div>
+      </div>
+
+      <!-- RIGHT: Reasoning & Execution Layer / SPAR -->
+      <div class="card rhs">
+        <h3>AGENTIC GIS — REASONING & EXECUTION LAYER</h3>
+        <div class="think">
+          <div class="pill-row">
+            <span class="pill">Spatial Reasoning — Geometry • Attributes • Topology</span>
+            <span class="pill">Real‑time & Event Reasoning — Drone • IoT • Streams</span>
+          </div>
+          <div class="pill center">Multi‑Agent Collaboration</div>
+
+          <div class="spar">
+            <span class="lab sense">Sense</span>
+            <span class="lab plan">Plan</span>
+            <span class="lab act">Act</span>
+            <span class="lab reflect">Reflect</span>
+          </div>
+
+          <div class="pill-row" style="margin-top:20px">
+            <span class="pill">Knowledge Graph Reasoning — ArcGIS Knowledge (entities/links)</span>
+            <span class="pill">Historical Patterns — Trends • Recurrence • Risk</span>
+          </div>
+
+          <div class="caption">SPAR = <strong>Sense → Plan → Act → Reflect</strong>. This is the simple loop most agentic systems follow.</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="brandline">Aduri Sreenivas — MicroCenter Gulf</div>
+  </div>
+
+  <footer>
+    
+  </footer>
+</body>
+</html>
